@@ -1,0 +1,185 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #4cc9f0;
+    --warning-color: #f72585;
+    --dark-bg: #1a1c23;
+    --light-bg: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-light: #9ca3af;
+    --sidebar-width: 260px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-main);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--dark-bg);
+    color: #fff;
+    z-index: 100;
+    transition: all 0.3s ease;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-brand {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+    color: var(--success-color);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 1rem;
+}
+
+.sidebar-menu li { margin-bottom: 0.5rem; }
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: #9ca3af;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(67, 97, 238, 0.3);
+    transform: translateX(5px);
+}
+
+.sidebar-menu a i { width: 25px; margin-right: 10px; font-size: 1.1rem; }
+
+.menu-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin: 1.5rem 0 0.5rem 1rem;
+    font-weight: 700;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 30px;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-title { font-size: 1.8rem; font-weight: 700; color: #111827; margin: 0; }
+.page-subtitle { color: #6b7280; font-size: 0.95rem; }
+
+/* CARDS */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: none;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s;
+    margin-bottom: 1.5rem;
+}
+
+.card:hover { transform: translateY(-3px); }
+
+.card-stat {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+.stat-content h6 { opacity: 0.9; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-content h3 { font-size: 2rem; font-weight: 700; margin: 5px 0; }
+
+/* Gradient Backgrounds */
+.bg-primary-gradient { background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%); }
+.bg-success-gradient { background: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%); }
+.bg-warning-gradient { background: linear-gradient(135deg, #f72585 0%, #b5179e 100%); }
+
+.icon-bg {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-size: 5rem;
+    opacity: 0.15;
+    transform: rotate(-15deg);
+}
+
+/* Chart Card */
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1.25rem;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-container { position: relative; height: 350px; width: 100%; }
+
+/* Top Products List */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #f3f4f6;
+    padding: 1rem 1.25rem;
+}
+.badge-rank {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: var(--primary-color);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+/* Buttons & Tabs */
+.btn-group-chart .btn {
+    font-size: 0.85rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-left: 5px;
+}
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .sidebar { left: -260px; }
+    .main-content { margin-left: 0; padding: 15px; }
+}
