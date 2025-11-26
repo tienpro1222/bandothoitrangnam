@@ -92,9 +92,9 @@
                                         <small class="text-muted">ID: #${sp.maSP}</small>
                                     </td>
                                     <td>
-                                        <span class="badge bg-info bg-opacity-10 text-info border border-info">
-                                            DM: ${sp.maDM}
-                                        </span>
+<span class="badge bg-info bg-opacity-10 text-dark border border-info">
+    DM: ${sp.maDM}
+</span>
                                     </td>
                                     <td class="fw-bold text-success">
                                         <fmt:formatNumber value="${sp.giaCoBan}" type="number" /> ₫

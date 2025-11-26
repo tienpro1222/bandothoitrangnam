@@ -3,7 +3,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
-    // Kiểm tra đăng nhập
+    // Kiểm tra đăng nhập (Bảo mật)
     if (session.getAttribute("user") == null) {
         response.sendRedirect(request.getContextPath() + "/login.jsp");
         return;
@@ -18,6 +18,28 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="<c:url value='/css/bootstrap.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/adminstyle.css'/>">
+    
+    <style>
+        /* CSS cho icon con mắt */
+        .toggle-password {
+            cursor: pointer;
+            z-index: 10;
+        }
+        /* CSS cho ô mật khẩu trong bảng để nhìn giống text thường */
+        .table-password-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            color: #6c757d; /* Màu xám text-muted */
+            width: 100px;
+            text-align: center;
+        }
+        .table-password-input:focus {
+            background: transparent;
+            box-shadow: none;
+        }
+    </style>
 </head>
 <body>
 
@@ -29,7 +51,7 @@
                 <h2 class="page-title m-0 fw-bold">👔 Quản lý Nhân sự</h2>
                 <p class="text-muted m-0">Danh sách quản trị viên và nhân viên cửa hàng</p>
             </div>
-            <button type="button" class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#addStaffModal">
+            <button type="button" class="btn btn-primary shadow-sm" data-toggle="modal" data-target="#addStaffModal">
                 <i class="fas fa-plus me-2"></i>Thêm nhân viên
             </button>
         </div>
@@ -37,9 +59,12 @@
         <c:if test="${not empty sessionScope.message}">
             <div class="alert alert-${sessionScope.messageType} alert-dismissible fade show shadow-sm" role="alert">
                 <i class="fas fa-info-circle me-2"></i>${sessionScope.message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-            <% session.removeAttribute("message"); session.removeAttribute("messageType"); %>
+            <% session.removeAttribute("message");
+               session.removeAttribute("messageType"); %>
         </c:if>
 
         <div class="card shadow-sm border-0">
@@ -72,10 +97,10 @@
                                     <td class="text-muted">${nv.email}</td>
                                     <td class="text-center">
                                         <c:choose>
-                                            <c:when test="${nv.role == 1}">
+                                            <c:when test="${nv.role == 2}">
                                                 <span class="badge bg-danger"><i class="fas fa-crown me-1"></i>Quản trị viên</span>
                                             </c:when>
-                                            <c:when test="${nv.role == 2}">
+                                            <c:when test="${nv.role == 1}">
                                                 <span class="badge bg-primary"><i class="fas fa-user-tie me-1"></i>Nhân viên</span>
                                             </c:when>
                                             <c:otherwise>
@@ -83,8 +108,31 @@
                                             </c:otherwise>
                                         </c:choose>
                                     </td>
-                                    <td class="text-center text-muted">******</td>
+                                    
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <input type="password" 
+                                                   class="table-password-input" 
+                                                   value="${nv.password}" 
+                                                   id="pass-${nv.maNV}" 
+                                                   readonly>
+                                            
+                                            <span class="toggle-password ms-2 text-muted" toggle="#pass-${nv.maNV}" title="Hiện/Ẩn">
+                                                <i class="fas fa-eye"></i>
+                                            </span>
+                                        </div>
+                                    </td>
+
                                     <td class="text-end pe-4">
+                                        <button type="button" class="btn btn-light btn-sm text-primary shadow-sm me-2 btn-edit"
+                                                data-toggle="modal" data-target="#editStaffModal"
+                                                data-id="${nv.maNV}"
+                                                data-name="${nv.hoTen}"
+                                                data-email="${nv.email}"
+                                                data-role="${nv.role}">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+
                                         <a href="QuanLyNhanVienServlet?action=delete&id=${nv.maNV}" 
                                            class="btn btn-light btn-sm text-danger shadow-sm" 
                                            onclick="return confirm('Bạn có chắc muốn xóa nhân viên [${nv.hoTen}] không?');" 
@@ -101,12 +149,14 @@
         </div>
     </div>
 
- <div class="modal fade" id="addStaffModal" tabindex="-1" aria-labelledby="addStaffModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+    <div class="modal fade" id="addStaffModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold" id="addStaffModalLabel">Thêm nhân viên mới</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h5 class="modal-title fw-bold">Thêm nhân viên mới</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
                 <div class="modal-body p-4">
                     <form action="QuanLyNhanVienServlet" method="POST">
@@ -119,30 +169,37 @@
                         
                         <div class="mb-3">
                             <label class="form-label text-muted small fw-bold text-uppercase">Họ và Tên</label>
-                            <input type="text" name="hoTen" class="form-control" placeholder="Nhập họ tên đầy đủ" required>
+                            <input type="text" name="hoTen" class="form-control" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label text-muted small fw-bold text-uppercase">Email Đăng Nhập (*)</label>
-                            <input type="email" name="email" class="form-control" placeholder="email@shop.com" required>
+                            <label class="form-label text-muted small fw-bold text-uppercase">Email (*)</label>
+                            <input type="email" name="email" class="form-control" required>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label text-muted small fw-bold text-uppercase">Mật khẩu</label>
-                                <input type="password" name="matKhau" class="form-control" required>
+                                <div class="input-group">
+                                    <input type="password" name="matKhau" class="form-control" id="addPassInput" required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text toggle-password" toggle="#addPassInput">
+                                            <i class="fas fa-eye"></i>
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label text-muted small fw-bold text-uppercase">Vai trò</label>
-                                <select name="role" class="form-select">
-                                    <option value="2">Nhân viên</option>
-                                    <option value="1">Quản trị viên (Admin)</option>
+                                <select name="role" class="form-select form-control">
+                                    <option value="1">Nhân viên</option>
+                                    <option value="2">Quản trị viên (Admin)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="d-grid mt-3">
-                            <button type="submit" class="btn btn-primary fw-bold py-2">
+                            <button type="submit" class="btn btn-primary fw-bold py-2 btn-block">
                                 <i class="fas fa-save me-2"></i>Lưu Nhân Viên
                             </button>
                         </div>
@@ -152,12 +209,102 @@
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <div class="modal fade" id="editStaffModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Cập nhật thông tin</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-4">
+                    <form action="QuanLyNhanVienServlet" method="POST">
+                        <input type="hidden" name="action" value="update">
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Mã Nhân Viên</label>
+                            <input type="text" name="maNV" class="form-control bg-light" readonly>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Họ và Tên</label>
+                            <input type="text" name="hoTen" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Mật khẩu mới</label>
+                                <div class="input-group">
+                                    <input type="password" name="matKhau" class="form-control" id="editPassInput" placeholder="(Để trống nếu ko đổi)">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text toggle-password" toggle="#editPassInput">
+                                            <i class="fas fa-eye"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Vai trò</label>
+                                <select name="role" class="form-select form-control">
+                                    <option value="1">Nhân viên</option>
+                                    <option value="2">Quản trị viên (Admin)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-success fw-bold py-2 btn-block">
+                                <i class="fas fa-save me-2"></i>Lưu Thay Đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="<c:url value='/js/jquery-3.3.1.min.js'/>"></script>
     <script src="<c:url value='/js/bootstrap.min.js'/>"></script>
+
+    <script>
+        $(document).ready(function() {
+            // 1. Xử lý nút Sửa (Điền dữ liệu vào modal)
+            $('.btn-edit').click(function() {
+                var id = $(this).data('id');
+                var name = $(this).data('name');
+                var email = $(this).data('email');
+                var role = $(this).data('role');
+
+                $('#editStaffModal input[name="maNV"]').val(id);
+                $('#editStaffModal input[name="hoTen"]').val(name);
+                $('#editStaffModal input[name="email"]').val(email);
+                $('#editStaffModal select[name="role"]').val(role);
+                $('#editStaffModal input[name="matKhau"]').val('');
+            });
+
+            // 2. Xử lý nút Ẩn/Hiện mật khẩu (Dùng chung cho cả Bảng và Modal)
+            // Sử dụng sự kiện delegate 'on' để đảm bảo hoạt động tốt ngay cả khi DOM thay đổi
+            $(document).on('click', '.toggle-password', function() {
+                // Tìm input dựa trên thuộc tính 'toggle' của nút bấm
+                var inputSelector = $(this).attr("toggle");
+                var input = $(inputSelector);
+                var icon = $(this).find("i");
+                
+                if (input.attr("type") === "password") {
+                    input.attr("type", "text");
+                    icon.removeClass("fa-eye").addClass("fa-eye-slash"); // Đổi icon thành mắt chéo
+                } else {
+                    input.attr("type", "password");
+                    icon.removeClass("fa-eye-slash").addClass("fa-eye"); // Đổi lại icon mắt thường
+                }
+            });
+        });
+    </script>
 </body>
 </html>

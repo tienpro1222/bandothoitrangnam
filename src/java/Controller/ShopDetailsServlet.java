@@ -15,7 +15,7 @@ import model.SanPhamSize;
 @WebServlet(name = "ShopDetailsServlet", urlPatterns = {"/ShopDetailsServlet"})
 public class ShopDetailsServlet extends HttpServlet {
 
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         
@@ -39,21 +39,24 @@ public class ShopDetailsServlet extends HttpServlet {
                 return;
             }
 
+            // =======================================================
+            //  TĂNG LƯỢT XEM LÊN 1 KHI KHÁCH VÀO XEM
+            // =======================================================
+            dao.tangLuotXem(maSP); 
+            
+            // Cập nhật lại số lượt xem trong đối tượng sp để hiển thị đúng ngay lập tức trên giao diện
+            sp.setLuotXem(sp.getLuotXem() + 1);
+
             // 3. Lấy các dữ liệu phụ trợ (Size, Ảnh, Liên quan)
-            // - Lấy danh sách kích cỡ & tồn kho
             List<SanPhamSize> listSize = dao.getChiTietSPByMaSP(maSP);
-            
-            // - Lấy danh sách ảnh (Gallery)
             List<HinhAnhSanPham> listAnh = dao.getListHinhAnhByMaSP(maSP);
-            
-            // - Lấy sản phẩm liên quan (Cùng danh mục)
             List<SanPham> listLienQuan = dao.getSanPhamLienQuan(sp.getMaDM(), maSP);
 
             // 4. Đẩy dữ liệu sang JSP
             request.setAttribute("sp", sp);
-            request.setAttribute("listSize", listSize); // Để hiển thị nút chọn Size
-            request.setAttribute("listAnh", listAnh);   // Để hiển thị Slider ảnh
-            request.setAttribute("listSP_LienQuan", listLienQuan); // Sản phẩm liên quan
+            request.setAttribute("listSize", listSize);
+            request.setAttribute("listAnh", listAnh);
+            request.setAttribute("listSP_LienQuan", listLienQuan);
             
             // 5. Chuyển hướng đến trang giao diện
             request.getRequestDispatcher("ShopDetails.jsp").forward(request, response);

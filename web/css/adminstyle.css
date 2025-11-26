@@ -97,6 +97,9 @@ body {
     align-items: center;
     margin-bottom: 2rem;
 }
+.toggle-password {
+        cursor: pointer;
+    }
 
 .page-title { font-size: 1.8rem; font-weight: 700; color: #111827; margin: 0; }
 .page-subtitle { color: #6b7280; font-size: 0.95rem; }

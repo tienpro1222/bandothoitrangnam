@@ -106,22 +106,31 @@
                         <c:forEach items="${listSP}" var="sp">
                             <div class="col-lg-4 col-md-6 col-sm-6">
                                 <div class="product__item">
-                                    <div class="product__item__pic">
-                                        <img src="${pageContext.request.contextPath}/img/product/${sp.hinhAnh}" alt="${sp.tenSP}" />
-                                        
-                                        <a href="javascript:void(0);" onclick="openQuickView(${sp.maSP})" class="cart-icon-btn" title="Thêm vào giỏ">
-                                            <i class="fa fa-shopping-cart"></i>
-                                        </a>
+    <div class="product__item__pic set-bg" data-setbg="img/product/${sp.hinhAnh}">
+        <ul class="product__hover">
+            <li><a href="#"><img src="img/icon/heart.png" alt=""></a></li>
+            <li><a href="#"><img src="img/icon/compare.png" alt=""> <span>Compare</span></a></li>
+            <li><a href="#"><img src="img/icon/search.png" alt=""></a></li>
+        </ul>
+    </div>
+    <div class="product__item__text">
+        <h6 style="color: #111; font-weight: 600; display: block !important;">
+            ${sp.tenSP}
+        </h6>
 
-                                        <a href="ShopDetailsServlet?maSP=${sp.maSP}" class="view-detail-btn custom-detail-btn">
-                                            Xem chi tiết
-                                        </a>
-                                    </div>
-                                    <div class="product__item__text mt-2 text-center">
-                                        <h6 class="text-truncate"><a href="ShopDetailsServlet?maSP=${sp.maSP}" class="text-dark text-decoration-none">${sp.tenSP}</a></h6>
-                                        <p class="text-danger fw-bold"><fmt:formatNumber value="${sp.giaCoBan}" type="number" /> VNĐ</p>
-                                    </div>
-                                </div>
+        <a href="ShopDetailsServlet?maSP=${sp.maSP}" class="add-cart">
+            + Chọn Size / Xem chi tiết
+        </a>
+
+        <div class="rating">
+            <i class="fa fa-eye"></i> ${sp.luotXem}
+        </div>
+        
+        <h5>
+            <fmt:formatNumber value="${sp.giaCoBan}" type="currency" currencySymbol="₫" />
+        </h5>
+    </div>
+</div>
                             </div>
                         </c:forEach>
                         <c:if test="${empty listSP}">

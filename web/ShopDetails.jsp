@@ -61,7 +61,7 @@
                             <button type="button" class="gallery-nav-btn prev" id="prevImage">‹</button>
                             <button type="button" class="gallery-nav-btn next" id="nextImage">›</button>
                         </div>
-                        
+                         
                         <div class="owl-carousel owl-theme">
                             <c:forEach items="${listAnh}" var="anh">
                                 <div class="item-thumb">
@@ -78,6 +78,12 @@
                     <div class="product-info shadow-sm rounded-4 bg-white p-4">
                         <h2>${sp.tenSP}</h2>
                         
+                        <div class="d-flex align-items-center mb-3 mt-2">
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                                <i class="fa fa-eye me-2" style="color: #555;"></i>
+                                <span class="fw-bold">${sp.luotXem}</span> lượt xem
+                            </span>
+                        </div>
                         <div class="mb-3">
                             <span class="text-secondary small d-block">Mã SP: ${sp.maSP}</span>
                             <span class="text-secondary small d-block">Thương hiệu: ${sp.tenNhaCungCap}</span>
@@ -160,7 +166,6 @@
          var value = parseInt(input.value, 10);
          var max = parseInt(input.getAttribute('max'), 10) || 99;
          if (isNaN(value)) value = 1;
-         
          if (value < max) { 
              input.value = value + 1;
          } else {
@@ -209,7 +214,6 @@
              });
              resetAutoSlide();
          });
-
          // Event Next/Prev Button
          $("#nextImage").click(function() {
              changeImage(currentIndex + 1);
@@ -219,7 +223,6 @@
              changeImage(currentIndex - 1);
              resetAutoSlide();
          });
-
          // Kích hoạt slide nếu có nhiều ảnh
          if(totalImages > 1) {
              startAutoSlide();

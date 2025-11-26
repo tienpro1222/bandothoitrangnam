@@ -502,4 +502,19 @@ public boolean updateSoLuongTon(int maCTSP, int soLuongMoi) {
         } catch (Exception e) { e.printStackTrace(); } finally { closeConnections(); }
         return list;
     }
+
+    // --- HÀM MỚI: TĂNG LƯỢT XEM SẢN PHẨM ---
+    public void tangLuotXem(int maSP) {
+        String sql = "UPDATE sanpham SET LuotXem = LuotXem + 1 WHERE MaSP = ?";
+        try {
+            con = new DBConnect().getConnection();
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, maSP);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            closeConnections();
+        }
+    }
 }

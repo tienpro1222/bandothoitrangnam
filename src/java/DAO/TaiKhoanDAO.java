@@ -305,7 +305,7 @@ public class TaiKhoanDAO {
             ps.setString(3, nv.getEmail());
             ps.setString(4, nv.getPassword());
             ps.setInt(5, nv.getRole());
-            return ps.executeUpdate() > 0; // Trả về true nếu thêm được
+            return ps.executeUpdate() > 0; 
         } catch (Exception e) {
             e.printStackTrace();
             return false; // Trả về false nếu lỗi

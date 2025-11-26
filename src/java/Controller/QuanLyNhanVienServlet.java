@@ -18,7 +18,6 @@ public class QuanLyNhanVienServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        // Đã xóa đoạn kiểm tra quyền chặt chẽ (chỉ cần đăng nhập là vào được để test)
         // Nếu muốn bảo mật, chỉ cần check session != null
         HttpSession session = request.getSession();
         if (session.getAttribute("user") == null) {
@@ -70,7 +69,7 @@ public class QuanLyNhanVienServlet extends HttpServlet {
                     return;
                 }
 
-                // 2. Kiểm tra trùng Email (QUAN TRỌNG: CSDL có UNIQUE KEY cho Email)
+                // 2. Kiểm tra trùng Email 
                 if (dao.checkEmailNhanVien(email)) {
                     session.setAttribute("message", "Thất bại: Email '" + email + "' đã được sử dụng!");
                     session.setAttribute("messageType", "danger");
@@ -92,7 +91,35 @@ public class QuanLyNhanVienServlet extends HttpServlet {
                     session.setAttribute("message", "Lỗi khi lưu vào CSDL (Có thể do dữ liệu không hợp lệ).");
                     session.setAttribute("messageType", "danger");
                 }
-            } 
+            } else if ("update".equals(action)) {
+    // 1. Lấy dữ liệu từ form sửa
+    String maNV = request.getParameter("maNV");
+    String hoTen = request.getParameter("hoTen");
+    String email = request.getParameter("email");
+    String matKhau = request.getParameter("matKhau");
+    int role = Integer.parseInt(request.getParameter("role"));
+
+    // 2. Lấy thông tin nhân viên cũ để kiểm tra
+    NhanVien nvCu = dao.getNhanVienByMaNV(maNV);
+    
+    if (nvCu != null) {
+        // Logic thông minh: Nếu người dùng để trống mật khẩu -> Giữ nguyên mật khẩu cũ
+        if (matKhau == null || matKhau.trim().isEmpty()) {
+            matKhau = nvCu.getPassword();
+        }
+
+        // 3. Tạo đối tượng mới và gọi DAO cập nhật
+        NhanVien nvMoi = new NhanVien(maNV, hoTen, email, matKhau, role);
+        dao.updateNhanVien(nvMoi); // Hàm này đã có sẵn trong DAO của bạn
+
+        session.setAttribute("message", "Cập nhật thông tin nhân viên [" + hoTen + "] thành công!");
+        session.setAttribute("messageType", "success");
+    } else {
+        session.setAttribute("message", "Lỗi: Không tìm thấy nhân viên có mã " + maNV);
+        session.setAttribute("messageType", "danger");
+    }
+}
+            
         } catch (Exception e) {
             e.printStackTrace();
             session.setAttribute("message", "Lỗi hệ thống: " + e.getMessage());

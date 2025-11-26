@@ -33,7 +33,7 @@ public class ShopServlet extends HttpServlet {
 
             // 2. Phân trang
             int page = 1;
-            int pageSize = 9; // Số sản phẩm mỗi trang
+            int pageSize = 6; // Số sản phẩm mỗi trang
             try {
                 String pageStr = request.getParameter("page");
                 if (pageStr != null && !pageStr.isEmpty()) {
